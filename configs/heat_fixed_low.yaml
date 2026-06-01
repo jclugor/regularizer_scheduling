@@ -1,0 +1,42 @@
+experiment: fixed_low
+device: cpu
+
+problem:
+  name: heat_1d
+  kappa: 0.1
+  x_min: 0.0
+  x_max: 1.0
+  t_min: 0.0
+  t_max: 1.0
+
+data:
+  n_data: 48
+  n_ic: 32
+  n_bc: 32
+  n_f: 1000
+  noise_std: 0.02
+  n_eval_x: 160
+  n_eval_t: 160
+
+model:
+  layers: [2, 48, 48, 48, 1]
+  activation: tanh
+
+training:
+  optimizer: adam
+  lr: 0.001
+  steps: 4000
+  log_every: 50
+  seeds: [0]
+
+weights:
+  data: 1.0
+  ic:
+    type: constant
+    value: 1.0
+  bc:
+    type: constant
+    value: 1.0
+  pde:
+    type: constant
+    value: 1.0
